@@ -1,3 +1,19 @@
+# Release Notes: v8.4 - 2026 Stable 🚀
+
+## 🖥️ Responsive Hero & Large-Screen Layout Fix
+- **Ultrawide / 4K V-Divider Fix:** Replaced the legacy rotated pseudo-elements (`.welcome_area:before` / `:after`) with a responsive CSS `clip-path` polygon (`--hero-v-depth: clamp(48px, 7.5vw, 130px)`), eliminating dark triangular corner gaps on monitors wider than `1920px` and removing fragile width-specific overrides.
+- **Balanced Avatar Alignment:** Tuned `.about_content > .info > img` vertical overlap across desktop (`-95px`), tablet (`-75px`), and mobile (`-62px`) so the circular profile photo sits cleanly on the V-tip at every screen size.
+
+## 🎅 Christmas Animation Upgrade
+- **Animated Santa Sleigh & Reindeer Team:** Replaced the static Wikimedia Santa SVG with a new 60fps HTML5 Canvas animation (`js/santa-sleigh.js`) featuring Santa's sleigh, three galloping reindeer, and a festive sparkle trail, while respecting `prefers-reduced-motion`.
+- **On-Demand Preview:** Added `?santa=1` / `?christmas=1` query parameter support in `js/app-animations.js` (cache-busted to `v=1.35`).
+
+## ⚙️ Maintenance & Documentation
+- Extended copyright notices to `2018-2027` across `index.html`, `404.html`, `LICENSE`, and `README.md`.
+- Updated `README.md` version badge, `index.html` version comments, and `.github/workflows/release.yml` for `v8.4 - 2026 Stable`.
+
+---
+
 # Release Notes: v8.3 - 2026 Stable 🚀
 
 ## 🎨 Seasonal Animations & Mobile Optimization

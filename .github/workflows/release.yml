@@ -20,21 +20,23 @@ jobs:
           name: ${{ github.ref_name }} - 2026 Stable
           body: |
              ## 🚀 **New Release: ${{ github.ref_name }}**
-             
-             **2026 Stable Release with Seasonal Themes**
-             
-             ### ✨ Features
-             - **Automatic Seasonal Decorations**:
-               - 🎄 **Christmas** (Nov-Dec): Snow, Santa, Tree.
-               - 🌞 **New Year** (Mar-Apr): Erabadu Tree, Koha, Butterfly.
-               - ☸️ **Vesak** (May): Lanterns, Lotus Scene.
-               - ☸️ **Poson** (Jun): Lanterns, Lotus Scene (with custom Poson greeting title).
-             - **Optimized UI**:
-               - Removed seasonal decorations/animations from mobile versions (displays only on desktop, laptop, and computer screens).
-               - Greeting badge matches website theme (Dark/Teal or Gold).
-             - **Documentation**: Updated README badges.
 
-             Enjoy the new festive updates! 🎉
+             **2026 Stable Release — Responsive Ultrawide Hero & Upgraded Christmas Animation**
+
+             ### ✨ What's New
+             - **Responsive Hero V-Divider & Avatar Alignment**:
+               - Replaced rotated pseudo-elements with a responsive CSS `clip-path` V-divider that scales cleanly from mobile (`375px`) up to QHD/4K/ultrawide (`3440px+`) displays with zero corner gaps.
+               - Harmonized profile avatar overlap across desktop, tablet, and mobile breakpoints.
+             - **Upgraded Christmas Animation**:
+               - Added a smooth HTML5 Canvas animated Santa sleigh with three galloping reindeer and a sparkle trail (`js/santa-sleigh.js`), honoring `prefers-reduced-motion`.
+               - Added `?santa=1` / `?christmas=1` preview support in `js/app-animations.js`.
+             - **Seasonal Themes Included** (Desktop/Laptop only):
+               - 🎄 **Christmas** (Nov-Dec): Snow, Animated Santa Sleigh, Tree.
+               - 🌞 **New Year** (Mar-Apr): Erabadu Tree, Koha, Butterfly.
+               - ☸️ **Vesak** (May) & ☸️ **Poson** (Jun): Lanterns, Lotus Scene, dedicated greetings.
+             - **Maintenance**: Updated copyright years to `2018-2027` and refreshed `README.md` / `RELEASE_NOTES.md`.
+
+             Enjoy the new updates! 🎉
           draft: false
           prerelease: false
         env:

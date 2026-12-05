@@ -25,6 +25,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // isVesak = true; 
     // isPoson = true;
 
+    // Allow previewing the Christmas animation anytime via ?santa=1 or ?christmas=1
+    var urlParams = typeof URLSearchParams !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+    if (urlParams && (urlParams.get('santa') === '1' || urlParams.get('santa') === 'true' || urlParams.get('christmas') === '1')) {
+        isChristmas = true;
+    }
+
     // Disable all seasonal animations on mobile versions
     if (isMobile) {
         isChristmas = false;
@@ -61,43 +67,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function addSanta() {
-        if (document.getElementById('santa-container')) return;
-        var santaContainer = document.createElement('div');
-        santaContainer.id = 'santa-container';
-        santaContainer.style.position = 'fixed';
-        santaContainer.style.zIndex = '9999';
-        santaContainer.style.pointerEvents = 'none';
-        var santaImg = document.createElement('img');
-        santaImg.src = 'https://upload.wikimedia.org/wikipedia/commons/6/6c/Santa_Claus_reindeer_sleigh.svg';
-        santaImg.style.width = '300px';
-        santaImg.style.height = 'auto';
-        santaImg.style.filter = 'brightness(0) invert(1)';
-        santaImg.onerror = function () { this.style.display = 'none'; };
-        santaContainer.appendChild(santaImg);
-        document.body.appendChild(santaContainer);
-        var style = document.createElement('style');
-        style.innerHTML = `
-            @keyframes santaFloat {
-                0% { transform: translateY(0); }
-                50% { transform: translateY(-10px); }
-                100% { transform: translateY(0); }
-            }
-            #santa-container {
-                left: 110px; 
-                bottom: 20px;
-                animation: santaFloat 3s ease-in-out infinite;
-            }
-            #santa-container:hover {
-                transform: scale(1.1);
-                transition: transform 0.3s;
-                animation: none;
-            }
-            @media (max-width: 768px) {
-                #santa-container img { width: 100px !important; }
-                #santa-container { bottom: 10px; left: 80px; }
-            }
-        `;
-        document.head.appendChild(style);
+        if (document.getElementById('santa-sleigh-script')) return;
+        var santaScript = document.createElement('script');
+        santaScript.id = 'santa-sleigh-script';
+        santaScript.src = 'js/santa-sleigh.js?v=1.2';
+        santaScript.async = true;
+        document.body.appendChild(santaScript);
     }
 
     function addChristmasDecorations() {
