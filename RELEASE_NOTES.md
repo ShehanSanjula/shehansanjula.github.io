@@ -1,3 +1,10 @@
+# Release Notes: v8.4.1 - 2026 Stable 🚀
+
+## ✨ Improvements
+- General improvements, minor refinements, and maintenance updates.
+
+---
+
 # Release Notes: v8.4 - 2026 Stable 🚀
 
 ## 🖥️ Responsive Hero & Large-Screen Layout Fix

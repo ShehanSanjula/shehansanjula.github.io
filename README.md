@@ -9,7 +9,7 @@
 ![Markdown](https://img.shields.io/badge/Language-Markdown-000000?style=flat&logo=markdown&logoColor=white)
 
 ### Stable Release
-![version](https://img.shields.io/badge/Version-v8.4_--_2026_stable-informational?style=flat&logoColor=white&color=2bbc8a)
+![version](https://img.shields.io/badge/Version-v8.4.1_--_2026_stable-informational?style=flat&logoColor=white&color=2bbc8a)
 
 ### Festive Themes Included
 ![Christmas](https://img.shields.io/badge/Theme-Christmas_(Nov_1_--_Dec_31)-D32F2F?logo=christmas-tree&logoColor=white)

@@ -1,0 +1,44 @@
+name: Auto-Update Copyright Year
+
+on:
+  schedule:
+    # Runs every year on November 1st at 00:00 UTC
+    - cron: '0 0 1 11 *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Optional override date (YYYY-MM-DD) for testing'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  update-copyright:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update copyright year
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$INPUT_DATE" ]; then
+            python3 .github/scripts/update_copyright.py --date "$INPUT_DATE"
+          else
+            python3 .github/scripts/update_copyright.py
+          fi
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add LICENSE README.md index.html 404.html
+            git commit -m "chore: update copyright year"
+            git push
+          else
+            echo "Copyright year is already up to date."
+          fi
