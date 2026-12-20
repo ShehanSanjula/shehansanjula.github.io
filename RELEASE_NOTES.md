@@ -1,7 +1,10 @@
 # Release Notes: v8.4.1 - 2026 Stable 🚀
 
-## ✨ Improvements
-- General improvements, minor refinements, and maintenance updates.
+## 🚀 Improvements
+
+### ✨ What's New
+- General improvements and minor refinements.
+- Routine maintenance and stability updates.
 
 ---
 
